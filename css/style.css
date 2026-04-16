@@ -1,0 +1,102 @@
+:root {
+    /* REF */
+    --gray150: hsl(0, 0%, 85%);
+    --gray450: hsl(0, 0%, 35%);
+    --blue500: hsl(220, 80%, 50%);
+    --radius50: .5rem;
+    --spacing50: .5rem;
+    --spacing100: 1rem;
+    --spacing150: 1.5rem;
+    /* SYS */
+    --padding-sm: var(--spacing50);
+    --padding-md: var(--spacing100);
+    --padding-lg: var(--spacing150);
+    --margin-md: var(--spacing100);
+    --margin-lg: var(--spacing150);
+    --shadow-dense: 0 1px 3px 0 hsla(0, 0%, 25%, .3);
+    --shadow-sparse: 0 1px 3px 1px hsla(0, 0%, 25%, .15);
+    --border-radius-sm: var(--radius50);
+    /* COMP */
+    --card-padding: var(--padding-lg);
+    --card-border-radius: var(--border-radius-sm);
+    --card-shadow: var(--shadow-dense), var(--shadow-sparse);
+    --field-margin: var(--margin-lg);
+    --input-border-radius: var(--border-radius-sm);
+    --input-padding:var(--padding-sm);
+    --label-fg: var(--gray450);
+}
+
+.signup {
+    max-width:600px;
+    padding:var(--card-padding);
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--card-shadow);
+    margin:0 auto;
+    font-family: sans-serif;
+    text-transform: capitalize;
+}
+
+.signup h1 {
+    margin:0;
+}
+
+.field {
+    margin:var(--field-margin) 0;
+    display:flex;
+    align-items: center;
+}
+
+.signup input {
+    text-transform: inherit;
+}
+
+.field input {
+    flex-grow:1;
+    border:1px solid var(--gray150);
+    border-radius: var(--input-border-radius);
+    padding:var(--input-padding);
+}
+
+.field input:focus {
+    border-color:#1f6feb;
+    box-shadow: inset 0 0 0 1px var(--blue500);
+    outline:none;
+}
+
+.field input::placeholder {
+    color:transparent;
+}
+
+.field label {
+    position:absolute;
+    transition: all 150ms ease-in-out;
+    transform-origin: 0 50%;
+    padding:0 .25rem;
+    margin:0 .5rem;
+    color:var(--label-fg);
+    font-weight: 300;
+    font-size: .85rem;
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label {
+    transform: translateY(-100%) scale(.9);
+    background-color: white;
+    color:blue;
+}
+
+input[type=submit] {
+    width:100%;
+    background-color: var(--blue500);
+    color:white;
+    border:none;
+    padding:var(--padding-sm);
+    border-radius:var(--border-radius-sm);
+}
+
+#showHide {
+    color: var(--label-fg);
+    font-weight: 300;
+    font-size:.75rem;
+    cursor: pointer;
+}

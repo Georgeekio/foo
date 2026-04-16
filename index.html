@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script type="module">
+        const passField = document.querySelector("#password");
+        document.querySelector("#showHide").addEventListener("click", function() {
+            passField.type = passField.type === "password" ? 
+                (this.textContent = "hide", "text") : (this.textContent = "show", "password");
+        });
+    </script>
+</head>
+<body>
+    <div class="signup">
+        <h1>sign up</h1>
+        <form action="">
+            <div class="field">
+                <input type="text" placeholder="first name" id="firstName">
+                <label for="firstName">first name</label>
+            </div>
+            <div class="field">
+                <input type="text" placeholder="last name" id="lastName">
+                <label for="lastName">last name</label>
+            </div>
+            <div class="field">
+                <input type="email" placeholder="email" id="email">
+                <label for="email">email</label>
+            </div>
+            <div class="field">
+                <input type="password" placeholder="password" id="password">
+                <label for="password">password</label>
+                <span id="showHide">show</span>
+            </div>
+            <footer>
+                <input type="submit" value="create account">
+            </footer>
+        </form>
+    </div>
+</body>
+</html>

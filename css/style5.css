@@ -1,0 +1,96 @@
+:root {
+    /* raw colors */
+    --gray300: hsla(0, 0%, 25%, .3);
+    --gray150: hsla(0, 0%, 25%, .15);
+    --gray900: hsla(0, 0%, 50%, .9);
+    --gray1000: hsla(0, 0%, 50%, 1);
+    --blue1000: hsla(220, 100%, 50%, 1);
+    --black:black;
+    --white: white;
+    /* positions  */
+    --shadow-dense:  0 1px 3px 0 var(--gray300);
+    --shadow-sparse: 0 1px 3px 1px var(--gray150);
+    /* dimensions */
+    --radius50: .5rem;
+    --padding25: .25rem;
+    /* strokes */
+    --radius-border-card: var(--radius50);
+    --radius-border-fiel: var(--radius50);
+    --color-border-field:var(--gray1000);
+    --color-border-field-hover:var(--gray300);
+    /* background colors */
+    --bg-card: var(--white);
+    /* text colors */
+    --color-label: var(--black);
+    --color-label-hover: var(--gray900);
+    --color-label-translate:var(--blue1000);
+    /* spacing */
+    --padding-label-inline: var(--padding25);
+}
+
+body {
+    font-family:sans-serif;
+}
+
+.signup {
+    max-width:600px;
+    padding:1rem;
+    border-radius:var(--radius-border-card);
+    box-shadow: var(--shadow-dense), var(--shadow-sparse);
+    margin:0 auto;
+    text-transform: capitalize;
+}
+
+.signup h1 {
+    margin:0;
+}
+
+.signup .field {
+    display:flex;
+    align-items: center;
+    border:1px solid var(--color-border-field);
+    border-radius: var(--radius-border-fiel);
+    padding:.5rem;
+    margin:1rem 0;
+    transition:border-field-color 150ms ease-in-out;
+}
+
+.signup .field:hover {
+    border-color:var(--border-field-color-hover);
+}
+
+.signup input {
+    flex-grow: 1;
+    font-size: 1rem;
+    border:none;
+    outline:none;
+}
+
+.signup input::placeholder {
+    color:transparent;
+}
+
+.signup label {
+    position:absolute;
+    padding:0 var(--padding-label-inline);
+    cursor: text;
+    transition: all 150ms ease-in-out;
+    color: var(--color-label);
+    transform-origin:0 50%;
+}
+
+.signup .field:hover label {
+    color:var(--color-label-hover);
+}
+
+.signup .field input:focus + label,
+.signup .field input:not(:placeholder-shown) + label {
+    transform: translateY(-100%) scale(.9);
+    background-color: var(--bg-card);
+    color:var(--color-label-translate);
+}
+
+.signup button {
+    text-transform: inherit;
+    width:100%;
+}

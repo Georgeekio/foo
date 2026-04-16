@@ -1,0 +1,110 @@
+:root {
+    /* REF */
+    /* color */
+    --gray800: hsl(0, 0%, 80%);
+    --gray500: hsl(0, 0%, 50%);
+    --gray200: hsl(0, 0%, 20%);
+
+    --blue500: hsl(220, 100%, 50%);
+    /* length */
+    --radius50: .5rem;
+    --radius120: 1.2rem;
+    --spacing50: .5rem;
+    --spacing100: 1rem;
+    --spacing200: 2rem;
+    
+    /* SYS */
+    --shadow-dense: 0 1px 3px 0 hsla(0, 0%, 25%, .3);
+    --shadow-sparse: 0 1px 3px 1px hsla(0, 0%, 25%, .15);
+    --radius-medium: var(--radius50);
+    --spacing-medium: var(--spacing100);
+    --spacing-large: var(--spacing200);
+
+    /* COMP */
+    --card-shadow: var(--shadow-dense), var(--shadow-sparse);
+    --card-padding: var(--spacing-medium);
+    --card-border-radius: var(--radius-medium);
+
+    --field-margin-block: var(--spacing-medium);
+    --field-input-border-radius:var(--radius-medium);
+    --field-input-border-color: var(--gray800);
+    --field-input-outline-color: var(--blue500);
+    --field-label-color-transitionned: var(--blue500);
+    --field-label-color: var(--gray200);
+    --field-input-border-color-hover: var(--gray500);
+
+    --button-send-padding:var(--spacing50);
+    --button-send-border-radius:var(--radius-medium);
+    --button-send-bg-color:var(--blue500);
+
+}
+
+.signup {
+    max-width: 600px;
+    padding:var(--card-padding);
+    border-radius:var(--card-border-radius);
+    box-shadow: var(--card-shadow);
+    margin:0 auto;
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+}
+
+.signup h1 {
+    margin:0;
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    margin:var(--field-margin-block) 0;
+}
+
+.field input {  
+    flex-grow:1;
+    border: 1px solid var(--field-input-border-color);
+    border-radius: var(--field-input-border-radius);
+    padding:.5rem;
+    font-size:1rem;
+    outline:none;       
+}
+
+.field input:focus-visible {
+    border-color:red;
+}
+
+.field input:hover {
+    border-color: var(--field-input-border-color-hover);
+}
+
+
+.field input::placeholder {
+    color:transparent;
+}
+
+.field label {
+    position:absolute;
+    padding:0 .25rem;
+    margin:0 .5rem;
+    transition: all 150ms ease-in-out;
+    cursor:text;
+    transform-origin: 0 50%;
+    color:var(--field-label-color)
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label {
+    transform:translateY(-100%) scale(.8);
+    background-color: white;
+    color: var(--field-label-color-transitionned);
+}
+
+.signup footer button {
+    text-transform: inherit;
+    width:100%;
+    font-size:1.1rem;
+    border:none;
+    padding:var(--button-send-padding);
+    border-radius: var(--button-send-border-radius);
+    background-color: var(--button-send-bg-color);
+    color:white;
+}
